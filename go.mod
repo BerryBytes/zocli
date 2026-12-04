@@ -1,6 +1,8 @@
 module github.com/berrybytes/zocli
 
-go 1.20
+go 1.27.0
+
+toolchain go1.27.4
 
 require (
 	github.com/AlecAivazis/survey/v2 v2.3.7
@@ -20,7 +22,7 @@ require (
 	github.com/spf13/cobra v1.7.0
 	github.com/spf13/pflag v1.0.5
 	github.com/stretchr/testify v1.8.4
-	golang.org/x/sys v0.10.0
+	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.10.0
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -36,6 +38,6 @@ require (
 	github.com/mattn/go-runewidth v0.0.14 // indirect
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 	github.com/rivo/uniseg v0.4.4 // indirect
-	golang.org/x/text v0.4.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 	gopkg.in/check.v1 v1.0.0-20180628173108-788fd7840127 // indirect
 )
