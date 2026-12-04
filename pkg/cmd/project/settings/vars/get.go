@@ -68,14 +68,15 @@ func (o *Opts) getVars(cmd *cobra.Command, _ []string) {
 }
 
 func (o *Opts) printVars(vars []api.Variable) {
-	if o.Output == "json" {
+	switch o.Output {
+	case "json":
 		if len(vars) == 1 {
 			formatter.PrintJson(o.F, vars[0])
 			return
 		}
 		formatter.PrintJson(o.F, vars)
 		return
-	} else if o.Output == "yaml" {
+	case "yaml":
 		if len(vars) == 1 {
 			formatter.PrintYaml(o.F, vars[0])
 			return
@@ -101,5 +102,5 @@ func (o *Opts) printVars(vars []api.Variable) {
 		tablePrinter.EndRow()
 	}
 
-	tablePrinter.Print()
+	_ = tablePrinter.Print()
 }

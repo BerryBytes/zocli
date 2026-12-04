@@ -26,10 +26,10 @@ func TokenLogin(req *http.Request) (*http.Response, error) {
 }
 
 func BrowserLogin(req *http.Request) (*http.Response, error) {
-	switch {
-	case req.Method == http.MethodGet:
+	switch req.Method {
+	case http.MethodGet:
 		return &http.Response{StatusCode: http.StatusMethodNotAllowed}, errors.New("no such method allowed")
-	case req.Method == http.MethodPost:
+	case http.MethodPost:
 		resToken := []byte(`{"success": 1, "message": "Success", "data": {"code": "abcdef"}}`)
 		return &http.Response{StatusCode: 200, Body: io.NopCloser(bytes.NewReader(resToken))}, nil
 	}
@@ -38,8 +38,8 @@ func BrowserLogin(req *http.Request) (*http.Response, error) {
 }
 
 func SSOStatus(req *http.Request) (*http.Response, error) {
-	switch {
-	case req.Method == http.MethodGet:
+	switch req.Method {
+	case http.MethodGet:
 		type SSOReq struct {
 			SSOToken string `json:"code"`
 		}
@@ -55,7 +55,7 @@ func SSOStatus(req *http.Request) (*http.Response, error) {
 		}
 
 		return ssoSuccessResponse()
-	case req.Method == http.MethodPost:
+	case http.MethodPost:
 		return &http.Response{StatusCode: http.StatusMethodNotAllowed}, errors.New("no such method allowed")
 	}
 	return nil, nil

@@ -2,10 +2,10 @@ package login
 
 import (
 	"fmt"
-	"strings"
-	"time"
 	"gopkg.in/yaml.v3"
 	"os"
+	"strings"
+	"time"
 
 	"github.com/berrybytes/zocli/api"
 	"github.com/berrybytes/zocli/pkg/utils/requester/defaults"
@@ -45,6 +45,7 @@ func (l *Opts) loadDetails() error {
 	}
 	return nil
 }
+
 // browserFlow
 //
 // this function is responsible for fetching a one-time code from the server
@@ -103,14 +104,13 @@ func (l *Opts) checkSSOCodeStatus() {
 	l.F.Printer.Print("Waiting for code status.")
 	for {
 		time.Sleep(1 * time.Second)
-		
+
 		l.F.Printer.Print(".")
 
 		body := []byte(`{"code": "` + l.SsoCode + `"}`)
 		reqConf := defaults.RequestSSOStatus(l.F, map[string]interface{}{"body": body})
 
 		baseRes := reqConf.Request()
-		l.F.Printer.Printf("Received server response: %s\n", baseRes.Data)
 
 		if baseRes.Message != "Success" {
 			time.Sleep(4 * time.Second)
@@ -121,7 +121,6 @@ func (l *Opts) checkSSOCodeStatus() {
 		break
 	}
 }
-
 
 // gotCodeStatus
 // this function is called after the sso code status returns the token as response.
@@ -136,8 +135,7 @@ func (l *Opts) gotCodeStatus(baseRes *api.BaseResponse) {
 	l.Auth0Token = data.Auth0Token
 	l.F.Auth0Token = data.Auth0Token
 
-
-	headers := map[string]string{"Authorization": "basic " + data.AuthToken, "X-CUSTOM-AUTH":data.Auth0Token}
+	headers := map[string]string{"Authorization": "basic " + data.AuthToken, "X-CUSTOM-AUTH": data.Auth0Token}
 	reqConf := defaults.Profile(l.F, map[string]interface{}{"headers": headers})
 
 	res := reqConf.Request()
@@ -150,14 +148,14 @@ func (l *Opts) gotCodeStatus(baseRes *api.BaseResponse) {
 	l.LoginResponse = &api.LoginResponse{
 		Data: api.Data{
 			User: api.User{
-				Id:    profile.User.Id,
-				Email: profile.User.Email,
+				Id:    profile.Id,
+				Email: profile.Email,
 			},
 		},
 	}
-	
+
 	// Update Factory fields
-	l.F.UserEmail = profile.User.Email
+	l.F.UserEmail = profile.Email
 	l.F.UserAuthToken = data.AuthToken
 	l.F.UserWebToken = data.WebToken
 

@@ -101,7 +101,7 @@ func (o *Opts) SaveContextChanges(id int, orgSwitch *api.OrganizationSwitch) {
 	exists := context.CheckIfOrgInContext(id, o.F)
 	if exists {
 		var err error
-		err, o.F = context.SetActive(id, o.F)
+		o.F, err = context.SetActive(id, o.F)
 		if err != nil {
 			fmt.Printf("err: %v\n", err)
 			return

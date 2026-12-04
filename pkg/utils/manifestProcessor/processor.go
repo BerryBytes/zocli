@@ -82,9 +82,10 @@ func (o *Opts) GetFileData(file string) (interface{}, string) {
 	}
 	words := strings.Split(file, ".")
 	ext := words[len(words)-1]
-	if ext == "yaml" || ext == "yml" {
+	switch ext {
+	case "yaml", "yml":
 		return o.SegregateYaml(data)
-	} else if ext == "json" {
+	case "json":
 		return o.SegregateJson(data)
 	}
 	return nil, ""

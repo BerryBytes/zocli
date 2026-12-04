@@ -191,7 +191,7 @@ func (o *Opts) PrintSingleEnvTable() {
 		}
 		tableprinter.EndRow()
 	}
-	tableprinter.Print()
+	_ = tableprinter.Print()
 	o.F.Printer.Exit(0)
 }
 
@@ -225,5 +225,5 @@ func (o *Opts) PrintMultiEnvs() {
 		tableprinter.EndRow()
 	}
 
-	tableprinter.Print()
+	_ = tableprinter.Print()
 }

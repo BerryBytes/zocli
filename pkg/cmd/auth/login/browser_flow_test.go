@@ -1,6 +1,7 @@
 package login
 
 import (
+	"net/http"
 	"testing"
 	"time"
 
@@ -78,16 +79,21 @@ func TestBrowserFlow(t *testing.T) {
 	opts.F.Printer = recorder
 	opts.SsoCode = "abcdef"
 
+	// POST to the sso-code route creates the code; every later request (GET
+	// status poll on the same route, profile, organization switch) gets the
+	// profile payload. Routing on the
+	// URL keeps the test deterministic instead of swapping the global mock
+	// from a goroutine mid-flow.
+	ssoCodeURL := opts.F.Routes.GetRoute("sso-code")
+	ssoCodeRequested := false
 	requester.Client = &mock.Client{}
-	mock.GetDoFunc = mock.BrowserLogin
-
-	go func() {
-		time.Sleep(1 * time.Second)
-		requester.Client = &mock.Client{}
-		mock.GetDoFunc = mock.SSOStatus
-
-		mock.GetDoFunc = mock.Profile
-	}()
+	mock.GetDoFunc = func(req *http.Request) (*http.Response, error) {
+		if req.Method == http.MethodPost && req.URL.String() == ssoCodeURL {
+			ssoCodeRequested = true
+			return mock.BrowserLogin(req)
+		}
+		return mock.Profile(req)
+	}
 
 	recorder.EXPECT().Print("Login in using the browser using a dynamically generated code.").Times(1)
 	recorder.EXPECT().Printf("\n! First copy your one-time code: %s\n", "abcdef").Times(1)
@@ -96,4 +102,5 @@ func TestBrowserFlow(t *testing.T) {
 	recorder.EXPECT().Print(".").Times(1)
 	recorder.EXPECT().Print(opts.F.IO.ColorScheme().SuccessIcon(), " Logged in successfully as ", "testmail@mail.com").Times(1)
 	_ = opts.browserFlow()
+	assert.True(t, ssoCodeRequested, "sso-code endpoint was never requested")
 }
