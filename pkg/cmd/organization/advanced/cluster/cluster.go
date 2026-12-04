@@ -51,7 +51,7 @@ func (c *ClusterImport) Validate() error {
 		return err
 	}
 	if !matched {
-		return errors.New("Cluster Name is compulsory and is allowed only lowercase characters, numbers and hyphen")
+		return errors.New("cluster name is compulsory and is allowed only lowercase characters, numbers and hyphen")
 	}
 
 	matched, err = regexp.MatchString("^[a-z0-9-]+$", c.ProviderName)
@@ -59,7 +59,7 @@ func (c *ClusterImport) Validate() error {
 		return err
 	}
 	if !matched {
-		return errors.New("Provider Name is compulsory and is allowed only lowercase characters, numbers and hyphen")
+		return errors.New("provider name is compulsory and is allowed only lowercase characters, numbers and hyphen")
 	}
 
 	matched, err = regexp.MatchString("^[a-z0-9-]+$", c.Region)
@@ -67,7 +67,7 @@ func (c *ClusterImport) Validate() error {
 		return err
 	}
 	if !matched {
-		return errors.New("Region Name is compulsory and is allowed only lowercase characters, numbers and hyphen")
+		return errors.New("region name is compulsory and is allowed only lowercase characters, numbers and hyphen")
 	}
 
 	return nil

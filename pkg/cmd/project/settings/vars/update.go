@@ -103,7 +103,7 @@ func (o *Opts) askUpdates(vars api.Variable) {
 	original := vars
 	var updates string
 	input, _ := readline.New("Key : ")
-	defer input.Close()
+	defer func(in *readline.Instance) { _ = in.Close() }(input)
 
 	datax := vars.Key
 	data2 := []byte(datax)
@@ -119,7 +119,7 @@ func (o *Opts) askUpdates(vars api.Variable) {
 	vars.Key = updates
 
 	input, _ = readline.New("Value : ")
-	defer input.Close()
+	defer func(in *readline.Instance) { _ = in.Close() }(input)
 
 	data2 = []byte(vars.Value)
 	_, _ = input.WriteStdin(data2)
@@ -128,7 +128,7 @@ func (o *Opts) askUpdates(vars api.Variable) {
 	vars.Value = updates
 
 	input, _ = readline.New("Type : ")
-	defer input.Close()
+	defer func(in *readline.Instance) { _ = in.Close() }(input)
 
 	data2 = []byte(vars.Type)
 	_, _ = input.WriteStdin(data2)

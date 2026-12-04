@@ -88,17 +88,21 @@ func (l *Opts) LoggedIn() error {
 // this function is responsible for saving the details of the user,
 // i.e. email, token and userID on the token file on the config directory
 // this function also calls the method for creating the default context
-func (l *Opts) saveDetails() error {
+func (l *Opts) saveDetails() (err error) {
 	f, err := os.Create(l.F.Config.ConfigFolder + l.F.Config.AuthFile)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+	defer func() {
+		if cerr := f.Close(); cerr != nil && err == nil {
+			err = cerr
+		}
+	}()
 
 	var save SaveConfig
-	save.Email = l.LoginResponse.Data.User.Email
-	save.AuthToken = l.LoginResponse.Data.AuthToken
-	save.ID = l.LoginResponse.Data.User.Id
+	save.Email = l.LoginResponse.User.Email
+	save.AuthToken = l.LoginResponse.AuthToken
+	save.ID = l.LoginResponse.User.Id
 	save.WebToken = l.LoginResponse.WebToken
 	save.Auth0Token = l.Auth0Token
 

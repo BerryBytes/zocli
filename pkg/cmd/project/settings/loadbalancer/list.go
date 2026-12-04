@@ -67,14 +67,15 @@ func (o *Opts) GetLoadbalancer() {
 }
 
 func (o *Opts) PrintLoadbalancer() {
-	if o.Output == "json" {
+	switch o.Output {
+	case "json":
 		if len(o.Loadbalancers.LoadBalancers) == 1 {
 			formatter.PrintJson(o.F, o.Loadbalancers.LoadBalancers[0])
 			return
 		}
 		formatter.PrintJson(o.F, o.Loadbalancers.LoadBalancers)
 		return
-	} else if o.Output == "yaml" {
+	case "yaml":
 		if len(o.Loadbalancers.LoadBalancers) == 1 {
 			formatter.PrintYaml(o.F, o.Loadbalancers.LoadBalancers[0])
 			return

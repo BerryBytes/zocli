@@ -66,5 +66,5 @@ func (o *Opts) printClustersTable() {
 		tableprinter.AddField(table.RelativeTimeAgo(time.Now(), cluster.Createdat))
 		tableprinter.EndRow()
 	}
-	tableprinter.Print()
+	_ = tableprinter.Print()
 }
