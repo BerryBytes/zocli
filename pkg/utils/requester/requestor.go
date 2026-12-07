@@ -97,7 +97,7 @@ func (rc *RequestConfig) Request() *api.BaseResponse {
 		return nil
 	}
 
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 
 	if response.Success == 0 {
 		rc.F.Debug.Debug("from the requester RESPONSE: ", response)

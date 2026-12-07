@@ -223,5 +223,5 @@ func (o *Opts) PrintPackageTemplates() {
 		tableprinter.AddField(all)
 		tableprinter.EndRow()
 	}
-	tableprinter.Print()
+	_ = tableprinter.Print()
 }

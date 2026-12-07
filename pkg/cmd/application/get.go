@@ -211,5 +211,5 @@ func (o *Opts) PrintApps() {
 		}
 		tablePrinter.EndRow()
 	}
-	tablePrinter.Print()
+	_ = tablePrinter.Print()
 }

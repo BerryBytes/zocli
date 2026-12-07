@@ -86,14 +86,15 @@ func (o *Opts) GetPermission() {
 }
 
 func (o *Opts) PrintPermissions() {
-	if o.Output == "json" {
+	switch o.Output {
+	case "json":
 		if len(o.Permissions.Permissions) == 1 {
 			formatter.PrintJson(o.F, o.Permissions.Permissions[0])
 			return
 		}
 		formatter.PrintJson(o.F, o.Permissions.Permissions)
 		return
-	} else if o.Output == "yaml" {
+	case "yaml":
 		if len(o.Permissions.Permissions) == 1 {
 			formatter.PrintYaml(o.F, o.Permissions.Permissions[0])
 			return

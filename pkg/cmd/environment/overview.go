@@ -143,5 +143,5 @@ func (o *Opts) PrintOverviewTable() {
 	tableprinter.AddField(printCPUPercentage)
 	tableprinter.AddField(printMemoryUsage)
 	tableprinter.AddField(printDiskUsages)
-	tableprinter.Print()
+	_ = tableprinter.Print()
 }

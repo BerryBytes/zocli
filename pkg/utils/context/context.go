@@ -220,12 +220,12 @@ func CheckIfOrgInContext(target int, f *factory.Factory) bool {
 	return false
 }
 
-func SetActive(targetOrgID int, f *factory.Factory) (error, *factory.Factory) {
+func SetActive(targetOrgID int, f *factory.Factory) (*factory.Factory, error) {
 	for _, context := range f.Config.Contexts {
 		if context.OrganizationID == targetOrgID {
 			context.Active = true
-			return nil, f
+			return f, nil
 		}
 	}
-	return errors.New("no such org found"), f
+	return f, errors.New("no such org found")
 }
