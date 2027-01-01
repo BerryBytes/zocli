@@ -15,4 +15,4 @@ jobs:
       contents: read
     uses: berrybytes/workflows/.github/workflows/sbom-scan.yaml@main
     secrets:
-      GOOGLE_CHAT_WEBHOOK: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+      GOOGLE_CHAT_WEBHOOK: ${{ secrets.SBOM_GOOGLE_CHAT_WEBHOOK }}
